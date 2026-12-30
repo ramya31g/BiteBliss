@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pastel-pink: #F8D7E5;
+  --color-light-pink: #FCE8EF;
+  --color-cream: #FFF8F0;
+  --color-chocolate: #4B2925;
+  --color-chocolate-light: #6E443E;
+  --color-rose-pink: #E9A9BE;
+  --color-rose-deep: #C96F8E;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF8F0;
+    color: #4B2925;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.glass-nav {
+  background: rgba(255, 248, 240, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.bakery-card {
+  background: #FFFFFF;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px -12px rgba(75, 41, 37, 0.08), 0 2px 8px -2px rgba(233, 169, 190, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.bakery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px -14px rgba(75, 41, 37, 0.14), 0 6px 16px -4px rgba(233, 169, 190, 0.28);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4B2925 0%, #6A3B35 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px -6px rgba(75, 41, 37, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(75, 41, 37, 0.55);
+  background: linear-gradient(135deg, #5A322D 0%, #7A4640 100%);
+}
+
+.btn-rose {
+  background: linear-gradient(135deg, #E9A9BE 0%, #D989A5 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 18px -6px rgba(217, 137, 165, 0.55);
+}
+
+.btn-rose:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-soft {
+  background: #FCE8EF;
+  color: #4B2925;
+  border: 1px solid #F8D7E5;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.btn-soft:hover {
+  background: #F8D7E5;
+}
+
+.soft-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.soft-scrollbar::-webkit-scrollbar-track {
+  background: #FCE8EF;
+  border-radius: 999px;
+}
+.soft-scrollbar::-webkit-scrollbar-thumb {
+  background: #E9A9BE;
+  border-radius: 999px;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
